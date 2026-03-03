@@ -1,0 +1,370 @@
+/* ==================== GLOBALNE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #e6f0fa, #d4e6ff, #c3d9ff);
+    color: #0d47a1;
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 20px;
+    border: 1px solid #bbdefb;
+    box-shadow: 0 10px 35px rgba(33, 150, 243, 0.18);
+    padding: 2.5rem;
+    margin: 2rem auto;
+    max-width: 1200px;
+    width: 92%;
+}
+
+/* ==================== TYPOGRAFIA ==================== */
+h1 {
+    font-size: 2.7rem;
+    text-align: center;
+    margin-bottom: 1.8rem;
+    color: #1565c0;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin: 1.5rem 0 1rem;
+    color: #1976d2;
+}
+
+/* ==================== EKRAN KINOWY ==================== */
+.ekran {
+    background: linear-gradient(to bottom, #1976d2, #1565c0);
+    color: white;
+    text-align: center;
+    padding: 0.9rem;
+    margin: 2rem auto 2.5rem;
+    width: 82%;
+    max-width: 720px;
+    border-radius: 16px 16px 4px 4px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(21, 101, 192, 0.35);
+    border-bottom: 8px solid #0d47a1;
+}
+
+/* ==================== SIATKA MIEJSC ==================== */
+.sala {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.rzad {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+    width: 100%;
+    max-width: 920px;
+    justify-content: center;
+}
+
+.rzad-label {
+    min-width: 100px;
+    text-align: right;
+    margin-right: 1.2rem;
+    font-weight: 600;
+    color: #1976d2;
+    font-size: 1.15rem;
+}
+
+.miejsce {
+    width: 46px;
+    height: 46px;
+    margin: 7px;
+    border-radius: 10px;
+    border: 1px solid #bbdefb;
+    text-align: center;
+    line-height: 46px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    user-select: none;
+    background: white;
+    color: #0d47a1;
+}
+
+.miejsce:hover:not(.zajete) {
+    background: #e3f2fd;
+    transform: scale(1.12);
+    box-shadow: 0 6px 18px rgba(33,150,243,0.3);
+}
+
+.miejsce.zajete {
+    background: #e0e0e0;
+    color: #757575;
+    cursor: not-allowed;
+}
+
+.miejsce.wybrane {
+    background: #42a5f5 !important;
+    color: white;
+    box-shadow: 0 0 15px rgba(66,165,245,0.6);
+}
+
+.miejsce.twoje {
+    background: #1976d2 !important;
+    color: white;
+    box-shadow: 0 0 18px rgba(25,118,210,0.7);
+    font-weight: bold;
+}
+
+/* ==================== PRZYCISKI ==================== */
+button {
+    background: linear-gradient(90deg, #1976d2, #2196f3);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.25rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 2rem auto;
+    display: block;
+    box-shadow: 0 8px 25px rgba(25,118,210,0.35);
+    transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(25,118,210,0.55);
+}
+
+button:disabled {
+    background: #90caf9;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.75;
+}
+
+/* ==================== WYBRANE MIEJSCA NA BILECIE ==================== */
+.wybrane-grupy {
+    background: #e3f2fd;
+    border-radius: 14px;
+    padding: 1.4rem;
+    margin: 1.5rem auto;
+    max-width: 520px;
+    font-size: 1.25rem;
+    border: 1px solid #bbdefb;
+}
+
+.grupa-rzedu {
+    margin: 0.9rem 0;
+    padding: 0.7rem 1.1rem;
+    background: white;
+    border-radius: 10px;
+    border-left: 6px solid #2196f3;
+}
+
+/* ==================== BILET – DRUK ==================== */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm 12mm 12mm 12mm;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-size: 10pt;
+        color: black;
+        background: white !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 8mm 6mm 10mm 6mm;
+        background: white !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    h1 { font-size: 16pt; color: #0d47a1 !important; margin: 0 0 6mm 0; }
+    h2 { font-size: 13pt; color: #1565c0 !important; margin: 8mm 0 4mm 0; }
+
+    .wybrane-grupy {
+        font-size: 11pt;
+        margin: 6mm 0 10mm 0;
+        padding: 8mm;
+        background: #f5faff !important;
+        border: 1px solid #bbdefb !important;
+    }
+
+    .grupa-rzedu {
+        font-size: 11pt;
+        margin: 4mm 0;
+        padding: 4mm 6mm;
+        border-left: 6px solid #2196f3 !important;
+    }
+
+    .ekran {
+        font-size: 11pt;
+        padding: 4mm 0;
+        margin: 8mm auto 10mm;
+        width: 160mm;
+        max-width: 100%;
+        background: #e3f2fd !important;
+        color: #0d47a1 !important;
+        border: 2px solid #1976d2 !important;
+    }
+
+    .sala {
+        max-width: 180mm !important;
+        margin: 0 auto;
+    }
+
+    .rzad {
+        margin: 2mm 0 !important;
+    }
+
+    .rzad-label {
+        min-width: 50px;
+        font-size: 9pt;
+        margin-right: 4mm;
+        color: #1976d2 !important;
+    }
+
+    .miejsce {
+        width: 16px !important;
+        height: 16px !important;
+        margin: 2px !important;
+        font-size: 8pt !important;
+        line-height: 16px !important;
+        border: 1px solid #90caf9 !important;
+        border-radius: 3px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Najważniejsze – kolory podczas druku */
+    .wolne {
+        background: white !important;
+        color: #0d47a1 !important;
+    }
+
+    .zajete {
+        background: #cccccc !important;     /* szary – zarezerwowane przez kogoś innego */
+        color: #555555 !important;
+    }
+
+    .twoje {
+        background: #1976d2 !important;     /* niebieski – Twoje właśnie wybrane */
+        color: white !important;
+        font-weight: bold !important;
+    }
+
+    .wybrane {                            /* na wszelki wypadek, gdyby została klasa */
+        background: #1976d2 !important;
+        color: white !important;
+    }
+
+    .noprint, button, a:not(.no-print) {
+        display: none !important;
+    }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .miejsce { width: 38px; height: 38px; margin: 5px; font-size: 0.85rem; }
+    .rzad-label { min-width: 80px; font-size: 1rem; margin-right: 0.8rem; }
+    .container { padding: 1.8rem; }
+    h1 { font-size: 2.2rem; }
+}
+
+/* ==================== STRONA WYBORU SEANSU ==================== */
+
+.film-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin: 2rem 0;
+}
+
+.film-card {
+    background: white;
+    border: 1px solid #bbdefb;
+    border-radius: 14px;
+    padding: 1.4rem 1.8rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(33,150,243,0.08);
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.film-card:hover {
+    border-color: #64b5f6;
+    box-shadow: 0 10px 25px rgba(33,150,243,0.18);
+    transform: translateY(-3px);
+}
+
+.film-card.selected {
+    border-color: #1976d2;
+    background: #e3f2fd;
+    box-shadow: 0 8px 20px rgba(25,118,210,0.25);
+}
+
+.film-icon {
+    font-size: 2.6rem;
+    color: #1976d2;
+    flex-shrink: 0;
+}
+
+.film-info h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.4rem;
+    color: #1565c0;
+}
+
+.film-info p {
+    margin: 0;
+    color: #1976d2;
+    font-size: 1.1rem;
+}
+
+.btn-big {
+    background: linear-gradient(90deg, #1976d2, #2196f3);
+    color: white;
+    border: none;
+    padding: 1.1rem 3rem;
+    font-size: 1.3rem;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 2.5rem;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(25,118,210,0.35);
+    width: 100%;
+    max-width: 400px;
+}
+
+.btn-big:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 35px rgba(25,118,210,0.55);
+}
+
+.btn-big:disabled {
+    background: #90caf9;
+    cursor: not-allowed;
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+#btnPrw{
+    color: #1976d2;
+    text-decoration: none;
+    text-align: center;
+    font-size: 80%;
+}
